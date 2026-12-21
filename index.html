@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amy Zambrano | Junior Data Analyst Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --badge-bg: #f1f5f9;
+      --badge-text: #1e293b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Sticky Top Navigation */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      z-index: 100;
+      transition: all 0.25s ease;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .nav-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .nav-portfolio-btn {
+      display: inline-flex;
+      align-items: center;
+      background: var(--text);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 6px;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(4px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .navbar.scrolled .nav-name {
+      opacity: 0;
+      pointer-events: none;
+      display: none;
+    }
+
+    .navbar.scrolled .nav-portfolio-btn {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-right a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-right a:hover {
+      color: var(--accent);
+    }
+
+    .nav-right .btn-talk {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* 1. Header / Hero */
+    .hero {
+      padding: 120px 0 64px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--text);
+    }
+
+    .hero-subtitle {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(1.1rem, 2vw, 1.35rem);
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 10px;
+    }
+
+    .hero-tagline {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin-top: 14px;
+      max-width: 620px;
+    }
+
+    .hero-tools {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 18px;
+      letter-spacing: 0.01em;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 20px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text);
+    }
+
+    /* 2. Projects Section */
+    .projects-section {
+      padding: 56px 0;
+    }
+
+    .section-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      margin-bottom: 28px;
+      color: var(--text);
+      transition: opacity 0.25s ease;
+    }
+
+    .section-title.faded {
+      opacity: 0;
+    }
+
+    /* 3. Two-Column Project Grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+    }
+
+    .project-img-wrap {
+      width: 100%;
+      height: 220px;
+      background: #e2e8f0;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .project-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .project-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      gap: 12px;
+    }
+
+    .project-title {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .project-detail {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .project-detail strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .badge {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .project-footer {
+      margin-top: auto;
+      padding-top: 10px;
+    }
+
+    .btn-repo {
+      display: inline-flex;
+      align-items: center;
+      background: var(--text);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+
+    .btn-repo:hover {
+      background: var(--accent);
+    }
+
+    /* 4. Skills & Tools */
+    .skills-section {
+      padding: 56px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .skill-group {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+
+    .skill-group h3 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    /* 5. Contact Footer */
+    .contact-section {
+      padding: 56px 0 72px;
+      border-top: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .footer-note {
+      margin-top: 40px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 768px) {
+      .projects-grid,
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 104px 0 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-left">
+      <span class="nav-name">Amy Zambrano</span>
+      <a href="#projects" class="nav-portfolio-btn">My Portfolio</a>
+    </div>
+    <div class="nav-right">
+      <a href="#projects">My Portfolio</a>
+      <a href="#contact" class="btn-talk">Let's Talk</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- 1. Header / Hero -->
+    <header class="hero" id="top">
+      <h1 class="hero-name">Amy Zambrano</h1>
+      <p class="hero-subtitle">Environmental Engineer | Junior Data Analyst</p>
+      <p class="hero-tagline">
+        I help businesses save time, streamline processes, and trust their data.
+      </p>
+      <p class="hero-tools">
+        SQL · PostgreSQL · Python · Power BI · Looker Studio · Excel · GIS · ArcGIS
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">My Portfolio</a>
+        <a href="#contact" class="btn btn-outline">Let's Talk</a>
+        <a href="https://www.linkedin.com/in/amy-zambrano-ez" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a>
+        <a href="Amy_Zambrano_CV.pdf" download class="btn btn-outline">Download CV</a>
+      </div>
+    </header>
+
+    <!-- 2. Projects & 3. Two-Column Grid -->
+    <section class="projects-section" id="projects">
+      <h2 class="section-title" id="projectsTitle">Projects</h2>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <article class="project-card">
+          <div class="project-img-wrap">
+            <img src="brazilian-ecommerce.png" alt="Brazilian E-commerce Delivery Dashboard" onerror="this.style.display='none'; this.parentElement.textContent='Add brazilian-ecommerce.png';" />
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Delivery &amp; Customer Satisfaction — Brazilian E-commerce</h3>
+            <p class="project-detail"><strong>Business Question:</strong> Which Brazilian states experience the worst delivery times and lowest customer satisfaction?</p>
+            <p class="project-detail"><strong>Actions &amp; Techniques:</strong> Cleaned 100k+ orders, built dimensional tables, and visualized delivery gaps in Python.</p>
+            <div class="badges">
+              <span class="badge">Python</span>
+              <span class="badge">Pandas</span>
+              <span class="badge">Matplotlib</span>
+              <span class="badge">Data Cleaning</span>
+            </div>
+            <div class="project-footer">
+              <a href="https://github.com/amyzambprac/proyecto-brazilian-ecommerce" target="_blank" rel="noopener noreferrer" class="btn-repo">View Project</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-card">
+          <div class="project-img-wrap">
+            <img src="uk-retail.png" alt="UK Retail Profitability Dashboard" onerror="this.style.display='none'; this.parentElement.textContent='Add uk-retail.png';" />
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Profitability &amp; Conversion — E-commerce (UK Retail)</h3>
+            <p class="project-detail"><strong>Business Question:</strong> How do product profitability, LTV, and cart abandonment vary across peak hours and markets?</p>
+            <p class="project-detail"><strong>Actions &amp; Techniques:</strong> Modeled KPIs with SQL window functions and built an interactive Looker Studio dashboard.</p>
+            <div class="badges">
+              <span class="badge">SQL</span>
+              <span class="badge">PostgreSQL</span>
+              <span class="badge">Looker Studio</span>
+              <span class="badge">Window Functions</span>
+            </div>
+            <div class="project-footer">
+              <a href="https://github.com/amyzambprac/proyecto-analisis-ecommerce" target="_blank" rel="noopener noreferrer" class="btn-repo">View Project</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="project-card">
+          <div class="project-img-wrap">
+            <img src="sales-margin.png" alt="Sales and Margin Analysis Dashboard" onerror="this.style.display='none'; this.parentElement.textContent='Add sales-margin.png';" />
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Sales &amp; Margin Analysis</h3>
+            <p class="project-detail"><strong>Business Question:</strong> Which product categories and regions drive the highest revenue and profit margins?</p>
+            <p class="project-detail"><strong>Actions &amp; Techniques:</strong> Aggregated sales performance in SQL and built Excel pivot tables to compare regional margins.</p>
+            <div class="badges">
+              <span class="badge">SQL</span>
+              <span class="badge">PostgreSQL</span>
+              <span class="badge">Excel</span>
+              <span class="badge">Pivot Tables</span>
+            </div>
+            <div class="project-footer">
+              <a href="https://github.com/amyzambprac/proyecto-sales-margin" target="_blank" rel="noopener noreferrer" class="btn-repo">View Project</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-card">
+          <div class="project-img-wrap">
+            <img src="credit-analysis.png" alt="Credit Behavior Analysis" onerror="this.style.display='none'; this.parentElement.textContent='Add credit-analysis.png';" />
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">Credit Behavior &amp; Attrition Analysis</h3>
+            <p class="project-detail"><strong>Business Question:</strong> What customer behavior patterns distinguish active cardholders from churned accounts?</p>
+            <p class="project-detail"><strong>Actions &amp; Techniques:</strong> Structured relational data in PostgreSQL and analyzed attrition drivers with Python and R.</p>
+            <div class="badges">
+              <span class="badge">PostgreSQL</span>
+              <span class="badge">Python</span>
+              <span class="badge">R</span>
+            </div>
+            <div class="project-footer">
+              <a href="https://github.com/amyzambprac/proyecto-analisis-crediticio" target="_blank" rel="noopener noreferrer" class="btn-repo">View Project</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 5 -->
+        <article class="project-card">
+          <div class="project-img-wrap">
+            <img src="coffee-ranking.png" alt="LATAM Coffee Quality Ranking" onerror="this.style.display='none'; this.parentElement.textContent='Add coffee-ranking.png';" />
+          </div>
+          <div class="project-body">
+            <h3 class="project-title">LATAM Coffee Quality Ranking</h3>
+            <p class="project-detail"><strong>Business Question:</strong> Which Latin American countries lead in coffee quality based on standardized cup scores?</p>
+            <p class="project-detail"><strong>Actions &amp; Techniques:</strong> Cleaned regional records, calculated benchmark scores, and ranked top-performing producers.</p>
+            <div class="badges">
+              <span class="badge">Data Analysis</span>
+              <span class="badge">Benchmarking</span>
+            </div>
+            <div class="project-footer">
+              <a href="https://github.com/amyzambprac/proyecto-ranking-cafe" target="_blank" rel="noopener noreferrer" class="btn-repo">View Project</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Skills & Tools -->
+    <section class="skills-section" id="skills">
+      <h2 class="section-title">Skills &amp; Tools</h2>
+      <div class="skills-grid">
+        <div class="skill-group">
+          <h3>Data Analysis &amp; Databases</h3>
+          <div class="badges">
+            <span class="badge">SQL</span>
+            <span class="badge">PostgreSQL</span>
+            <span class="badge">BigQuery</span>
+            <span class="badge">Python</span>
+            <span class="badge">Pandas</span>
+            <span class="badge">NumPy</span>
+            <span class="badge">R</span>
+          </div>
+        </div>
+        <div class="skill-group">
+          <h3>BI, Visualization &amp; Geospatial</h3>
+          <div class="badges">
+            <span class="badge">Power BI</span>
+            <span class="badge">Looker Studio</span>
+            <span class="badge">Excel</span>
+            <span class="badge">Google Sheets</span>
+            <span class="badge">Matplotlib</span>
+            <span class="badge">GIS</span>
+            <span class="badge">ArcGIS</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Contact -->
+    <section class="contact-section" id="contact">
+      <h2 class="section-title">Let's Talk</h2>
+      <p class="hero-tagline" style="margin-top: 0;">
+        Open to remote Junior Data Analyst and Business Intelligence opportunities.
+      </p>
+      <div class="contact-links">
+        <a href="mailto:amy.zambranoe@gmail.com" class="btn btn-primary">amy.zambranoe@gmail.com</a>
+        <a href="https://www.linkedin.com/in/amy-zambrano-ez" target="_blank" rel="noopener noreferrer" class="btn btn-outline">LinkedIn</a>
+        <a href="https://github.com/amyzambprac" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub</a>
+      </div>
+      <p class="footer-note">© 2026 Amy Zambrano · Built with GitHub Pages</p>
+    </section>
+  </main>
+
+  <script>
+    const navbar = document.getElementById('navbar');
+    const projectsTitle = document.getElementById('projectsTitle');
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      // Hide name and show "MY PORTFOLIO" button in navbar when scrolling down
+      if (y > 180) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+
+      // Fade out "Projects" heading once scrolled past it
+      if (projectsTitle) {
+        const rect = projectsTitle.getBoundingClientRect();
+        if (rect.top < 70) {
+          projectsTitle.classList.add('faded');
+        } else {
+          projectsTitle.classList.remove('faded');
+        }
+      }
+    });
+  </script>
+</body>
+</html>
